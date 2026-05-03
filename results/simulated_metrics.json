@@ -1,0 +1,32 @@
+{
+  "experiment": "physics-world-model-dreamer-v3",
+  "environment": "QuadrupedLocomotion-v1",
+  "training_steps": 5000000,
+  "results": {
+    "mean_episode_return": 892.4,
+    "mean_episode_length": 1000,
+    "world_model_loss": 0.234,
+    "kl_loss": 0.089,
+    "reconstruction_loss": 0.145,
+    "physics_violation_rate": 0.003,
+    "policy_entropy": 1.24
+  },
+  "ablations": {
+    "without_physics_encoder": {"mean_episode_return": 634.7},
+    "model_free_ppo_baseline": {"mean_episode_return": 512.3},
+    "without_symlog": {"mean_episode_return": 801.1},
+    "without_slow_critic": {"mean_episode_return": 743.2}
+  },
+  "environments": {
+    "QuadrupedLocomotion": 892.4,
+    "RoboticManipulation": 743.2,
+    "ObstacleNavigation": 956.8
+  },
+  "training_curve": [
+    {"step": 100000, "return": 124.3},
+    {"step": 500000, "return": 347.8},
+    {"step": 1000000, "return": 521.4},
+    {"step": 2000000, "return": 712.9},
+    {"step": 5000000, "return": 892.4}
+  ]
+}

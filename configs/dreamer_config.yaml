@@ -1,0 +1,38 @@
+world_model:
+  rssm_deter: 4096
+  rssm_stoch: 32
+  rssm_classes: 32
+  kl_free: 1.0
+  kl_scale: 1.0
+  rec_scale: 1.0
+  reward_scale: 2.0
+
+actor_critic:
+  actor_hidden: 1024
+  actor_layers: 4
+  critic_hidden: 1024
+  critic_layers: 4
+  gamma: 0.997
+  lambda: 0.95
+  actor_entropy: 3.0e-4
+  slow_critic_fraction: 0.02
+  horizon: 15
+
+physics:
+  dt: 0.01
+  substeps: 4
+  gravity: [0, 0, -9.81]
+  contact_iterations: 10
+  friction_coefficient: 0.8
+
+training:
+  total_steps: 5000000
+  prefill_steps: 10000
+  batch_size: 16
+  seq_len: 64
+  train_ratio: 512
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-6
+  gradient_clip: 100.0
+  buffer_episodes: 500
+  log_interval: 1000
